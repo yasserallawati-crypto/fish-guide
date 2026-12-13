@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Talez Shop — Exotic Ornamental Fish Care Booklet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#020d10;--card:#06272e;--panel:rgba(2,14,17,.55);--gold:#e2b443;--gold-b:#f6dc8c;--gold-d:#9c7822;--teal:#126b78;--text:#f2f7f7;--muted:#9eb9bd;--ok:#4fd18b;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--abyss);color:var(--text);font-family:'Plus Jakarta Sans',-apple-system,sans-serif;line-height:1.65;overflow-x:hidden;position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+radial-gradient(circle at 12% 8%,rgba(18,107,120,.30),transparent 42%),
+radial-gradient(circle at 88% 28%,rgba(226,180,67,.10),transparent 45%),
+radial-gradient(circle at 50% 90%,rgba(18,107,120,.24),transparent 50%),
+repeating-conic-gradient(from 200deg at 50% -10%,rgba(246,220,140,.035) 0 4deg,transparent 4deg 11deg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold-b);outline-offset:3px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:2000;background:linear-gradient(90deg,var(--teal),var(--gold),var(--gold-b))}
+
+/* website banner */
+.site-bar{position:relative;z-index:1100;background:linear-gradient(90deg,#7a5a14,var(--gold),#f6dc8c,var(--gold),#7a5a14);background-size:200% 100%;animation:sheen 9s linear infinite;color:#1a1204;text-align:center;padding:7px 14px;font-weight:700;font-size:.9rem;letter-spacing:.4px}
+.site-bar a{text-decoration:none;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.site-bar b{font-family:'Cinzel',serif;letter-spacing:1.5px}
+@keyframes sheen{to{background-position:200% 0}}
+
+/* bubbles */
+.bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(246,220,140,.3),rgba(18,107,120,.05));border:1px solid rgba(246,220,140,.18);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:.6}85%{opacity:.4}100%{transform:translateY(-110vh) scale(1.25);opacity:0}}
+
+/* header */
+header{position:sticky;top:0;z-index:1000;background:rgba(2,13,16,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(226,180,67,.45);padding:10px 20px;box-shadow:0 8px 28px rgba(0,0,0,.65)}
+.header-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.header-full-logo{height:58px;width:auto;max-width:280px;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6));display:block}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(226,180,67,.12);border:1px solid rgba(226,180,67,.4);color:var(--gold-b);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;transition:.25s}
+.pill:hover{background:var(--gold);color:var(--abyss);transform:translateY(-1px)}
+.pill svg{width:16px;height:16px;fill:currentColor}
+.pill.ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);border-color:transparent;color:#fff}
+.pill.ig:hover{filter:brightness(1.15);color:#fff}
+
+.container{position:relative;z-index:1;max-width:1120px;margin:34px auto;padding:0 20px}
+
+/* cover */
+.cover{position:relative;background:linear-gradient(155deg,rgba(8,52,61,.95),rgba(2,13,16,.98));border:2px solid var(--gold);border-radius:22px;padding:58px 34px 44px;text-align:center;margin-bottom:44px;box-shadow:0 24px 60px rgba(0,0,0,.75),inset 0 0 0 6px rgba(4,29,34,.9),inset 0 0 0 7px rgba(226,180,67,.35);overflow:hidden}
+.cover::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;background:
+radial-gradient(circle at 50% 100%,transparent 55%,var(--gold) 56%,transparent 58%) 0 0/34px 22px,
+radial-gradient(circle at 0 100%,transparent 55%,var(--gold) 56%,transparent 58%) 17px 11px/34px 22px}
+.cover>*{position:relative}
+.corner{position:absolute!important;color:var(--gold);opacity:.7;font-size:1.3rem}
+.c1{top:16px;left:20px}.c2{top:16px;right:20px}.c3{bottom:16px;left:20px}.c4{bottom:16px;right:20px}
+.emblem{width:134px;height:134px;margin:0 auto 22px;border-radius:50%;padding:4px;background:conic-gradient(var(--gold-b),var(--gold-d),var(--gold-b),var(--gold-d),var(--gold-b));box-shadow:0 0 0 8px rgba(226,180,67,.12),0 0 40px rgba(226,180,67,.4);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 14px rgba(226,180,67,.06),0 0 56px rgba(246,220,140,.55)}}
+.emblem img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--abyss);display:block}
+.kicker{display:inline-block;background:linear-gradient(90deg,rgba(226,180,67,.15),rgba(226,180,67,.3),rgba(226,180,67,.15));border:1px solid var(--gold);color:var(--gold-b);padding:6px 20px;border-radius:999px;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.cover h1{font-family:'Cinzel',serif;font-size:clamp(2rem,4.5vw,3.3rem);font-weight:800;line-height:1.15;color:#fff;letter-spacing:1px;margin-bottom:14px;text-shadow:0 4px 16px rgba(0,0,0,.65)}
+.cover h1 span{display:block;font-size:clamp(2.3rem,5.4vw,4rem);background:linear-gradient(100deg,#b8891e 0%,#fff3c4 30%,var(--gold) 50%,#fff3c4 70%,#b8891e 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 7s linear infinite}
+.sub{max-width:680px;margin:0 auto 22px;color:var(--muted);font-size:1.05rem}
+.cover-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.divider{display:flex;align-items:center;gap:14px;margin:26px auto;max-width:460px;color:var(--gold)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;text-align:left}
+.sc{display:flex;align-items:center;gap:12px;background:rgba(2,13,16,.65);border:1px solid rgba(226,180,67,.28);border-radius:12px;padding:10px 12px;text-decoration:none;transition:.25s}
+.sc:hover{border-color:var(--gold-b);background:rgba(18,107,120,.3);transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.thumb{width:56px;height:56px;border-radius:10px;border:1px solid var(--gold);background:radial-gradient(circle,#0d454f,#021215);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;padding:3px}
+.thumb img{width:100%;height:100%;object-fit:contain;border-radius:6px}
+.sc strong{display:block;font-size:.9rem;color:var(--gold-b);line-height:1.25}
+.sc span{font-size:.74rem;color:var(--muted);font-style:italic}
+
+/* toolbar */
+.toolbar{position:relative;z-index:2;background:var(--card);border:1px solid rgba(226,180,67,.35);border-radius:14px;padding:16px 20px;margin-bottom:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 24px rgba(0,0,0,.4);scroll-margin-top:100px}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;background:rgba(2,13,16,.75);border:1px solid rgba(226,180,67,.35);color:var(--text);padding:10px 16px 10px 38px;border-radius:10px;font:inherit;font-size:.92rem;outline:none}
+.search input:focus{border-color:var(--gold-b)}
+.search::before{content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.9rem;opacity:.75}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.fb{background:rgba(2,13,16,.65);border:1px solid rgba(226,180,67,.3);color:var(--muted);padding:8px 14px;border-radius:8px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.2s}
+.fb:hover,.fb.active{background:var(--gold);color:var(--abyss);border-color:var(--gold)}
+#empty{display:none;text-align:center;color:var(--muted);padding:30px}
+
+/* species cards */
+.card{background:linear-gradient(165deg,#072c34,#04191e);border:1px solid rgba(226,180,67,.45);border-radius:18px;margin-bottom:38px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.55);scroll-margin-top:110px;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--gold));z-index:3}
+.card[data-category=peaceful]{--accent:var(--ok)}
+.card[data-category=moderate]{--accent:var(--warn)}
+.card[data-category=expert]{--accent:var(--bad)}
+.hero{display:grid;grid-template-columns:360px 1fr;border-bottom:1px solid rgba(226,180,67,.3);background:rgba(2,13,16,.45)}
+.media{position:relative;height:250px;background:radial-gradient(circle at 50% 40%,#12606c,#021013 75%);border-right:1px solid rgba(226,180,67,.3);display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.media::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(246,220,140,.10) 50%,transparent 60%);transform:translateX(-100%);transition:transform .9s}
+.card:hover .media::after{transform:translateX(100%)}
+.media img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.7));transition:transform .4s}
+.card:hover .media img{transform:scale(1.04)}
+.num{position:absolute;top:12px;left:14px;z-index:2;background:rgba(2,13,16,.88);border:1px solid var(--gold);color:var(--gold-b);font-family:'Cinzel',serif;font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:6px}
+.noimg{text-align:center;color:var(--gold-b);padding:16px}
+.noimg svg{width:150px;height:auto;margin-bottom:6px}
+.noimg small{display:block;color:var(--muted);font-size:.74rem}
+.hd{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.name{font-family:'Cinzel',serif;font-size:1.85rem;font-weight:700;color:var(--gold-b);line-height:1.2}
+.latin{font-style:italic;color:var(--muted);font-size:.98rem}
+.badge{padding:5px 14px;border-radius:999px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;border:1px solid var(--accent);color:var(--accent);background:rgba(255,255,255,.04)}
+.card[data-category=expert] .badge{color:#ff8080}
+.summary{color:#e4f0f0;font-size:.96rem;margin-top:8px;padding-left:14px;border-left:3px solid var(--gold)}
+.body{padding:26px 28px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:24px}
+.m{background:var(--panel);border:1px solid rgba(226,180,67,.25);border-radius:12px;padding:14px 12px;text-align:center;transition:.2s;position:relative;overflow:hidden}
+.m::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+.m:hover{border-color:var(--gold);transform:translateY(-2px)}
+.mi{font-size:1.4rem;display:block;margin-bottom:2px}
+.ml{font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold);font-weight:700}
+.mv{font-size:1.08rem;font-weight:700;color:#fff}
+.mn{font-size:.76rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.box{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px}
+.box h3{font-size:.98rem;color:var(--gold-b);padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(226,180,67,.28)}
+.box ul{list-style:none}
+.box li{position:relative;padding-left:20px;margin-bottom:9px;font-size:.9rem;color:#dceaea}
+.box li::before{content:"◆";position:absolute;left:2px;top:1px;font-size:.65rem;color:var(--gold)}
+.box.chk li::before{content:"✓";font-size:.85rem;font-weight:700;color:var(--ok);top:0}
+
+footer{background:linear-gradient(180deg,#04191e,#01080a);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;padding:42px 24px;text-align:center;margin-top:56px}
+.fe{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--gold-b),var(--gold-d))}
+.fe img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--abyss)}
+.fb-name{font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;color:var(--gold-b);letter-spacing:2px;margin-bottom:10px}
+.fc{max-width:660px;margin:0 auto 14px;font-size:.86rem;color:var(--muted)}
+.flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:6px}
+.fl{max-width:720px;margin:18px auto 0;padding-top:16px;border-top:1px solid rgba(226,180,67,.2);font-size:.78rem;color:rgba(158,185,189,.75)}
+#top{position:fixed;right:18px;bottom:18px;z-index:1500;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:rgba(2,13,16,.9);color:var(--gold-b);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s}
+#top.show{opacity:1;pointer-events:auto}
+
+@media(max-width:820px){.hero{grid-template-columns:1fr}.media{height:220px;border-right:0;border-bottom:1px solid rgba(226,180,67,.3)}.header-full-logo{height:46px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{.site-bar,header,.toolbar,.bubbles,#top,#progress{display:none!important}body{background:#041d22!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- WEBSITE BANNER -->
+<div class="site-bar">
+  <a href="https://www.amazontalez.com" target="_blank" rel="noopener">🌐 Visit our website: <b>www.amazontalez.com</b></a>
+</div>
+
+<div class="bubbles" aria-hidden="true">
+  <div class="bubble" style="left:8%;width:12px;height:12px;animation-duration:14s"></div>
+  <div class="bubble" style="left:22%;width:18px;height:18px;animation-duration:19s;animation-delay:2s"></div>
+  <div class="bubble" style="left:41%;width:10px;height:10px;animation-duration:12s;animation-delay:5s"></div>
+  <div class="bubble" style="left:63%;width:22px;height:22px;animation-duration:21s;animation-delay:1s"></div>
+  <div class="bubble" style="left:79%;width:14px;height:14px;animation-duration:16s;animation-delay:4s"></div>
+  <div class="bubble" style="left:91%;width:16px;height:16px;animation-duration:18s;animation-delay:3s"></div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <a href="#cover"><img class="header-full-logo" src="https://lh3.googleusercontent.com/d/1Ws6ifkU5GzqroCST0wz56TCan355fpFH" alt="Amazon Talez Shop Banner"></a>
+    <nav class="nav">
+      <a href="#cover" class="pill">Cover</a>
+      <a href="#species-directory" class="pill">Species Guides</a>
+      <a href="https://www.amazontalez.com" target="_blank" rel="noopener" class="pill">Website</a>
+      <a href="https://www.instagram.com/amazon_talez?jplx=MXhlODltM3Z6bWc2Ng==" target="_blank" rel="noopener" class="pill ig">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" style="fill:currentColor;stroke:none"/></svg>
+        Instagram</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+  <section class="cover" id="cover">
+    <span class="corner c1">❖</span><span class="corner c2">❖</span><span class="corner c3">❖</span><span class="corner c4">❖</span>
+    <div class="emblem"><img src="https://lh3.googleusercontent.com/d/1pDoGEa4d_jH_i8Fw3Abg8SO9Padn5VZN" alt="Amazon Talez Circle Logo"></div>
+    <div class="kicker">Official Aquarist Handbook • Edition 2026</div>
+    <h1>Exotic Ornamental <span>Fish Care Guide</span></h1>
+    <p class="sub">Your complete reference manual for freshwater tank sizing, water chemistry, specialized nutrition, and habitat setup—curated by Amazon Talez Aquatic World.</p>
+    <div class="cover-links">
+      <a class="pill" href="https://www.amazontalez.com" target="_blank" rel="noopener">🌐 www.amazontalez.com</a>
+      <a class="pill ig" href="https://www.instagram.com/amazon_talez?jplx=MXhlODltM3Z6bWc2Ng==" target="_blank" rel="noopener">@amazon_talez on Instagram</a>
+    </div>
+    <div class="divider">✦</div>
+    <div class="showcase" id="showcase"></div>
+  </section>
+
+  <div class="toolbar" id="species-directory">
+    <div class="search"><input type="text" id="q" placeholder="Search species by common or scientific name..." aria-label="Search species"></div>
+    <div class="filters">
+      <button class="fb active" data-filter="all">All Species (10)</button>
+      <button class="fb" data-filter="peaceful">Community / Peaceful</button>
+      <button class="fb" data-filter="moderate">Semi-Aggressive / Predatory</button>
+      <button class="fb" data-filter="expert">Expert Monster Fish</button>
+    </div>
+  </div>
+  <div id="empty">No species match your search.</div>
+  <div id="cards"></div>
+
+  <footer>
+    <div class="fe"><img src="https://lh3.googleusercontent.com/d/1pDoGEa4d_jH_i8Fw3Abg8SO9Padn5VZN" alt="Amazon Talez Emblem"></div>
+    <div class="fb-name">AMAZON TALEZ SHOP</div>
+    <div class="flinks">
+      <a class="pill" href="https://www.amazontalez.com" target="_blank" rel="noopener">🌐 www.amazontalez.com</a>
+      <a class="pill ig" href="https://www.instagram.com/amazon_talez?jplx=MXhlODltM3Z6bWc2Ng==" target="_blank" rel="noopener">@amazon_talez on Instagram</a>
+    </div>
+    <p class="fc" style="margin-top:16px"><strong>Copyright © 2026 Amazon Talez Shop • Aquatic World. All Rights Reserved.</strong><br>All written care guides, species profiles, water parameter charts, and visual layouts in this booklet are protected by copyright law. No part of this digital publication may be reproduced, redistributed, or transmitted without prior written consent from Amazon Talez Shop.</p>
+    <div class="fl">Published by Amazon Talez Exotic Pet &amp; Aquatic Shop • Healthy Fish... Happy You...</div>
+  </footer>
+</div>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+/* ============ IMAGES ============
+   Google Drive file IDs (or full https:// URLs). Paste the Leopard Blue Angel ID below. */
+const IMG={
+ "clown-loach":"1wwNsrG21d8M_8bpcssIHMfsd0sbQnEKB",
+ "knifefish":"1vEc0DgDM7EA34gJSIL4wdWLKSenH1bjh",
+ "snakehead":"1gPDT0hMo2vqi8KnAnPTtAEiUAvqfIuW5",
+ "whiptail":"1BiEGHei56imJoq1NQeyFhQnwkZTK2nN2",
+ "bichir":"1bx8NvEXJOyMVo9to1L-KU9P0DdamvmeL",
+ "cichlid":"1I1JVmBj80ajmTgcT9q9uNqyMbPepQN3O",
+ "angelfish":"1UwIzO0gpBDJCUkb1ZUgkt1j1K7Gux412",
+ "geophagus":"1ylU9Wz5NNIcpn8Dmheb76Rczhcdwjs-w",
+ "vieja":"1VkT9NzffxNb-nzy_8FBux4CC3oRr8Uey",
+ "mogurnda":"12_gKbOeqjSZ16s3RAfIG1emgGBSNx44g"
+};
+const url=v=>{v=(v||"").trim();if(!v||v.startsWith("PASTE_"))return"";return /^https?:\/\//i.test(v)?v:"https://lh3.googleusercontent.com/d/"+v};
+
+/* ============ SPECIES DATA ============ */
+const M=(i,l,v,n)=>({i,l,v,n});
+const S=[
+{id:"clown-loach",cat:"peaceful",name:"Clown Loach",latin:"Chromobotia macracanthus",badge:"Social Community",
+ sum:"A lively, social bottom-dweller celebrated for its vivid orange and black vertical bands, playful shoaling behavior, and expressive personality.",
+ m:[M("🌊","Tank Size","Min 125 gal","475 L or larger"),M("🐟","Group Size","5 or more","Ideally 6+ shoal"),M("🌡️","Temperature","24 – 30 °C","75 – 86 °F"),M("💧","pH Level","6.0 – 7.5","Soft to neutral"),M("💎","Hardness","2 – 12 dGH","Soft to moderate")],
+ d:["Omnivorous bottom feeder","High-quality sinking pellets & wafers","Frozen/live bloodworms and brine shrimp","Blanched cucumber or zucchini slices"],
+ h:["Abundant caves, rocks, and driftwood retreats","Soft sand or smooth fine gravel substrate","Strong filtration with high oxygenation"],
+ t:["Keep in groups to prevent shyness and stress","Perform 25–30% weekly water changes","Pair with peaceful, active tank mates"]},
+{id:"knifefish",cat:"moderate",name:"Black Ghost Knifefish",latin:"Apteronotus albifrons",badge:"Nocturnal / Semi-Aggressive",
+ sum:"A sleek, nocturnal South American knifefish featuring a velvety black body, white tail rings, and a weak bio-electric organ used to navigate in darkness.",
+ m:[M("🌊","Tank Size","Min 75 gal","≈ 285 Litres"),M("📏","Adult Size","40 – 50 cm","16 – 20 inches"),M("🌡️","Temperature","24 – 28 °C","75 – 82 °F"),M("💧","pH Level","6.0 – 7.5","Acidic to neutral"),M("💎","Hardness","1 – 12 dGH","Soft to moderate")],
+ d:["Strictly carnivorous feeder","High-protein sinking carnivore pellets","Frozen bloodworms, Mysis, and brine shrimp","Finely chopped fish or raw shrimp"],
+ h:["Driftwood hollows, slate caves, or dark tubes","Dim or floating-plant diffused lighting","Smooth sand substrate to protect scaleless skin"],
+ t:["House singly (territorial toward other knifefish)","Keep with larger peaceful fish (angels, gouramis)","Use a tight-fitting lid to prevent jumping"]},
+{id:"snakehead",cat:"expert",name:"Giant Snakehead",latin:"Channa micropeltes",badge:"Expert Monster Fish (9/10)",
+ sum:"An apex, obligate air-breathing predator capable of rapid growth to over a meter in length. Requires massive custom enclosures and experienced handling.",
+ m:[M("📏","Adult Size","100 – 130 cm","3.3 – 4.3 ft"),M("🌊","Adult Enclosure","400 × 200 cm","100 cm height min"),M("🌡️","Temperature","25 – 30 °C","77 – 86 °F"),M("💧","pH & Hardness","6.0 – 7.5 pH","5 – 15 dGH"),M("⏳","Lifespan","10 – 15+ yrs","Air-breathing: Yes")],
+ d:["Quality carnivore pellets, prawns, and mussels","Tilapia fillets, earthworms, occasional squid","Juveniles: 1–2x daily • Adults: 2–3x weekly","Avoid routine live goldfish/feeder fish"],
+ h:["Heavy-duty biological & mechanical filtration","Weighted, escape-proof lid with air breathing gap","Indoor temperature-controlled tank in hot regions"],
+ t:["Keep strictly solitary—attacks even large tank mates","Verify local ownership & import regulations","Never release into natural waterways"],t3:"⚠️ Safety & Legal Notes"},
+{id:"whiptail",cat:"peaceful",name:"Red Whiptail Catfish",latin:'Rineloricaria sp. "Red"',badge:"Peaceful Algae Grazer",
+ sum:"Known as the Red Lizard Whiptail, this gentle armored catfish features rust-red coloration, an elongated whip-like tail filament, and tireless grazing habits.",
+ m:[M("🌊","Tank Size","Min 40 gal","150 Litres"),M("🐟","Group Size","1 or 3 – 5+","Peaceful in groups"),M("🌡️","Temperature","22 – 28 °C","72 – 82 °F"),M("💧","pH Level","6.0 – 7.5","Soft to neutral"),M("💎","Hardness","2 – 12 dGH","Soft to moderate")],
+ d:["Omnivorous: biofilm, soft algae, plant matter","Sinking spirulina & catfish wafers/pellets","Blanched spinach, zucchini, and green peas"],
+ h:["Smooth driftwood and flat stones for grazing","Fine sand substrate to protect delicate barbels","Well-oxygenated water with gentle-to-moderate flow"],
+ t:["Keep only with peaceful, non-competitive species","Maintain pristine water (25–30% weekly changes)","Avoid high-velocity currents or aggressive plecos"]},
+{id:"bichir",cat:"moderate",name:"Albino Senegal Bichir",latin:"Polypterus senegalus",badge:"Prehistoric Carnivore",
+ sum:"An ancient, dragon-like fish equipped with primitive lungs to breathe surface air and dorsal finlets along a creamy-white armored body.",
+ m:[M("📏","Adult Size","20 – 40 cm","8 – 16 inches"),M("🌊","Adult Tank","180 × 60 cm","60 cm height min"),M("🌡️","Temperature","24 – 30 °C","75 – 86 °F"),M("💧","pH & Hardness","6.5 – 7.5 pH","4 – 12 dGH"),M("⏳","Care Level","Moderate (5/10)","Lifespan: 10–15+ yrs")],
+ d:["Sinking carnivore pellets (relies on scent)","Raw/frozen shrimp, earthworms, bloodworms","Tilapia strips, crickets, and mealworms"],
+ h:["Tight-fitting lid (notorious escape artists)","Soft sand substrate prevents snout abrasion","Driftwood caves, PVC tunnels & dim lighting"],
+ t:["Leave unobstructed surface access for air gulping","Safe with large peaceful fish (other bichirs, severums)","Will eat small tank mates and ornamental shrimp"]},
+{id:"cichlid",cat:"moderate",name:"Malawi Eye Biter Cichlid",latin:"Dimidiochromis compressiceps",badge:"Territorial African Cichlid",
+ sum:"A laterally compressed, metallic-blue Lake Malawi predator built to lurk among reeds and ambush small prey with lightning speed.",
+ m:[M("🌊","Tank Size","Min 450 L","120 US Gallons+"),M("📏","Adult Size","~25 cm","10 inches"),M("🌡️","Temperature","24 – 28 °C","75 – 82 °F"),M("💧","pH Level","7.8 – 8.6","Hard alkaline water"),M("💎","Hardness","10 – 20 dGH","Rift Lake mineral levels")],
+ d:["Protein-rich carnivorous diet","Premium cichlid pellets and sticks","Krill, Mysis shrimp, and small fish fillets"],
+ h:["Expansive open-water swimming lanes","Strategic rockwork to break lines of sight","High-turnover filtration and strong aeration"],
+ t:["House only with large, robust Malawi cichlids","Avoid small fish that fit into its elongated jaws","Varied high-protein diet intensifies electric blue color"]},
+{id:"angelfish",cat:"peaceful",name:"Leopard Blue Angel",latin:"Pterophyllum scalare",badge:"Planted Tank Showpiece",
+ sum:"An exquisite color morph of the freshwater angelfish blending intricate leopard spotting with shimmering turquoise-blue iridescence.",
+ m:[M("🌊","Tank Size","Min 150 L","Tall tank for a pair"),M("📏","Adult Height","Up to 20 cm","8 in with fin extensions"),M("🌡️","Temperature","25 – 28 °C","77 – 82 °F"),M("💧","pH Level","6.5 – 7.5","Soft to neutral"),M("⏳","Lifespan","8 – 10 yrs","Care: Intermediate")],
+ d:["Color-enhancing flakes and micro-pellets","Frozen brine shrimp, daphnia, and bloodworms","Feed small portions 1–2 times daily"],
+ h:["Deep aquarium with generous vertical height","Gentle current to protect tall, trailing fins","Lush broad-leaf plants (Amazon swords, Vallisneria)"],
+ t:["Avoid fin-nipping barbs or tiny neon tetras","25–30% weekly water changes keep fins pristine","Bonded pairs breed readily on broad plant leaves"]},
+{id:"geophagus",cat:"peaceful",name:"Balzani Eartheater",latin:"Geophagus balzanii",badge:"Peaceful Sand-Sifter",
+ sum:"A charismatic, steep-headed South American cichlid with turquoise facial spangles that continuously scoops and filters fine sand through its gills.",
+ m:[M("🌊","Tank Size","Min 300 L","80 US Gallons"),M("🐟","Group Size","5 or more","5 – 8+ ideal group"),M("🌡️","Temperature","24 – 28 °C","75 – 82 °F"),M("💧","pH & Hardness","6.0 – 7.5 pH","2 – 12 dGH"),M("📏","Adult Size","18 – 22 cm","7 – 8.5 inches")],
+ d:["Omnivorous benthic sand-sifter","Sinking cichlid pellets & granules","Bloodworms, brine shrimp, and microfauna"],
+ h:["Soft fine sand substrate is mandatory for sifting","Smooth river stones, driftwood & open sand flats","Strong filtration with pre-filter sponge for sand"],
+ t:["Ideal centerpiece for peaceful South American tanks","Keep in groups of 5+ to distribute social hierarchy","Clean water prevents sensory-pit erosion"]},
+{id:"vieja",cat:"moderate",name:"Fenestratus Cichlid",latin:"Vieja fenestrata",badge:"Territorial Central American",
+ sum:"A bold, deep-bodied Mexican river cichlid prized for its striking red, turquoise, and marbled polychromatic patterns and interactive personality.",
+ m:[M("🌊","Tank Size","Min 125 gal","475 – 500 Litres+"),M("📏","Adult Size","25 – 35 cm","10 – 14 inches"),M("🌡️","Temperature","23 – 28 °C","73 – 82 °F"),M("💧","pH Level","7.0 – 8.2","Neutral to alkaline"),M("💎","Hardness","10 – 20 dGH","Moderate to hard")],
+ d:["Herbivore-leaning omnivore","Spirulina cichlid pellets & algae wafers","Blanched spinach, zucchini, and romaine","Occasional prawns or mussels (avoid excess protein)"],
+ h:["6-foot tank with fine sand for digging","Heavy driftwood & rockwork visual barriers","High-capacity filtration for large bio-load"],
+ t:["Keep singly or with robust Central American cichlids","Anchor decor securely; they re-landscape substrate","25–30% weekly water changes keep colors vivid"]},
+{id:"mogurnda",cat:"moderate",name:"Purple Spotted Gudgeon",latin:"Mogurnda mogurnda",badge:"Predatory Bottom Sleeper",
+ sum:"A richly patterned Australian and New Guinea sleeper goby adorned with burgundy spots, iridescent blue cheek stripes, and curious, expressive behavior.",
+ m:[M("🌊","Tank Size","Min 40 gal","150 Litres"),M("📏","Adult Size","15 – 20 cm","6 – 8 inches"),M("🌡️","Temperature","20 – 26 °C","68 – 79 °F"),M("💧","pH Level","6.5 – 7.8","Neutral to slightly alkaline"),M("💎","Hardness","5 – 18 dGH","Moderate to hard")],
+ d:["Carnivorous ambush feeder","Sinking carnivore pellets & frozen bloodworms","Mysis shrimp, blackworms, and chopped prawn"],
+ h:["Soft sand or smooth gravel with caves & driftwood","Moderate flow with hardy plants and shaded retreats","Secure lid to prevent startled jumps"],
+ t:["Peaceful with larger rainbowfish, tetras & catfish","Never house with small fish or shrimp it can swallow","Keep singly or as a compatible pair in large tanks"]}
+];
+
+const FISH_SVG='<svg viewBox="0 0 160 90" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#2fd0e6"/><stop offset="1" stop-color="#126b78"/></linearGradient></defs><path d="M20 45C45 12 100 10 128 45 100 80 45 78 20 45z" fill="url(#fg)" stroke="#f6dc8c" stroke-width="2"/><path d="M128 45l24-26v52z" fill="#126b78" stroke="#f6dc8c" stroke-width="2"/><circle cx="46" cy="38" r="5" fill="#021013" stroke="#f6dc8c"/><g fill="#021013" opacity=".45"><circle cx="70" cy="40" r="4"/><circle cx="86" cy="52" r="5"/><circle cx="100" cy="38" r="3.5"/><circle cx="78" cy="58" r="3"/></g></svg>';
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+
+/* Build cover directory + cards */
+const sc=document.getElementById("showcase"),cards=document.getElementById("cards");
+S.forEach((s,i)=>{
+  const u=url(IMG[s.id]);
+  sc.insertAdjacentHTML("beforeend",`<a href="#${s.id}" class="sc"><div class="thumb">${u?`<img src="${u}" alt="${s.name}">`:"🦋"}</div><div><strong>${s.name}</strong><span>${s.latin}</span></div></a>`);
+  cards.insertAdjacentHTML("beforeend",`
+<article class="card" id="${s.id}" data-category="${s.cat}">
+ <div class="hero">
+  <div class="media"><span class="num">${String(i+1).padStart(2,"0")}</span>${u?`<img src="${u}" alt="${s.name}" loading="lazy">`:`<div class="noimg">${FISH_SVG}<small>Photo coming soon</small></div>`}</div>
+  <div class="hd"><div class="top"><div><h2 class="name">${s.name}</h2><div class="latin">${s.latin}</div></div><span class="badge">${s.badge}</span></div><p class="summary">${s.sum}</p></div>
+ </div>
+ <div class="body">
+  <div class="metrics">${s.m.map(x=>`<div class="m"><span class="mi">${x.i}</span><div class="ml">${x.l}</div><div class="mv">${x.v}</div><div class="mn">${x.n}</div></div>`).join("")}</div>
+  <div class="cols">
+   <div class="box"><h3>🍽️ Nutrition &amp; Diet</h3><ul>${li(s.d)}</ul></div>
+   <div class="box"><h3>🌿 Habitat &amp; Tank Setup</h3><ul>${li(s.h)}</ul></div>
+   <div class="box chk"><h3>${s.t3||"💡 Aquarist Key Tips"}</h3><ul>${li(s.t)}</ul></div>
+  </div>
+ </div>
+</article>`);
+});
+
+/* Search + filter */
+const q=document.getElementById("q"),fbs=document.querySelectorAll(".fb");let cat="all";
+function filt(){
+  const t=q.value.toLowerCase().trim();let n=0;
+  document.querySelectorAll(".card").forEach(c=>{
+    const ok=(cat==="all"||c.dataset.category===cat)&&(!t||c.textContent.toLowerCase().includes(t));
+    c.style.display=ok?"block":"none";if(ok)n++;
+  });
+  document.getElementById("empty").style.display=n?"none":"block";
+}
+q.addEventListener("input",filt);
+fbs.forEach(b=>b.addEventListener("click",()=>{fbs.forEach(x=>x.classList.remove("active"));b.classList.add("active");cat=b.dataset.filter;filt()}));
+
+/* Scroll progress + back to top */
+const bar=document.getElementById("progress"),topBtn=document.getElementById("top");
+addEventListener("scroll",()=>{
+  const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  topBtn.classList.toggle("show",h.scrollTop>600);
+},{passive:true});
+topBtn.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+</script>
+</body>
+</html>

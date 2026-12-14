@@ -186,7 +186,7 @@ footer{background:linear-gradient(180deg,#04191e,#01080a);border-top:2px solid v
   <div class="toolbar" id="species-directory">
     <div class="search"><input type="text" id="q" placeholder="Search species by common or scientific name..." aria-label="Search species"></div>
     <div class="filters">
-      <button class="fb active" data-filter="all">All Species (10)</button>
+      <button class="fb active" data-filter="all" id="allBtn">All Species</button>
       <button class="fb" data-filter="peaceful">Community / Peaceful</button>
       <button class="fb" data-filter="moderate">Semi-Aggressive / Predatory</button>
       <button class="fb" data-filter="expert">Expert Monster Fish</button>
@@ -210,7 +210,7 @@ footer{background:linear-gradient(180deg,#04191e,#01080a);border-top:2px solid v
 
 <script>
 /* ============ IMAGES ============
-   Google Drive file IDs (or full https:// URLs). Paste the Leopard Blue Angel ID below. */
+   Google Drive file IDs (or full https:// URLs). */
 const IMG={
  "clown-loach":"1wwNsrG21d8M_8bpcssIHMfsd0sbQnEKB",
  "knifefish":"1vEc0DgDM7EA34gJSIL4wdWLKSenH1bjh",
@@ -221,9 +221,21 @@ const IMG={
  "angelfish":"1UwIzO0gpBDJCUkb1ZUgkt1j1K7Gux412",
  "geophagus":"1ylU9Wz5NNIcpn8Dmheb76Rczhcdwjs-w",
  "vieja":"1VkT9NzffxNb-nzy_8FBux4CC3oRr8Uey",
- "mogurnda":"12_gKbOeqjSZ16s3RAfIG1emgGBSNx44g"
+ "mogurnda":"12_gKbOeqjSZ16s3RAfIG1emgGBSNx44g",
+ "betta":"10pVFIn-WE9lQqIRWmTzBraQ8ZbYI-bDp",
+ "koi":"1pBM2Ls-avdE_kLb57YPbd7ZRSZ_meCZY",
+ "oscar":"10ys8fEhxPuMf2ARyq4rbfjBVYfbivaBy",
+ "tiger-barb":"1uSNyqfQHedNRPMvoIxcGpLfLjkUUtxy5",
+ "discus":"12SsD8OvMHH-W4VABC0Q5DVzN0D67nK7M",
+ "widow-tetra":"1v83ROEI_Y_IpLqjPyIEwY4iSURtng_M1",
+ "oranda":"1_6BmM8jaUR17XXvmr5e520jCAvtHRf7o",
+ "comet":"1Xf5aN_4SY0NtYRMOJzL6tV5bY6SayLTq",
+ "black-moor":"1ACz-W6l6XPafb3mH4YBrb9lt-JNmjcC9"
 };
-const url=v=>{v=(v||"").trim();if(!v||v.startsWith("PASTE_"))return"";return /^https?:\/\//i.test(v)?v:"https://lh3.googleusercontent.com/d/"+v};
+const url=v=>{v=(v||"").trim();if(!v||v.startsWith("PASTE_"))return"";
+ const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*?id=)([\w-]+)/);
+ if(m)return"https://lh3.googleusercontent.com/d/"+m[1];
+ return /^https?:\/\//i.test(v)?v:"https://lh3.googleusercontent.com/d/"+v};
 
 /* ============ SPECIES DATA ============ */
 const M=(i,l,v,n)=>({i,l,v,n});
@@ -287,17 +299,72 @@ const S=[
  m:[M("🌊","Tank Size","Min 40 gal","150 Litres"),M("📏","Adult Size","15 – 20 cm","6 – 8 inches"),M("🌡️","Temperature","20 – 26 °C","68 – 79 °F"),M("💧","pH Level","6.5 – 7.8","Neutral to slightly alkaline"),M("💎","Hardness","5 – 18 dGH","Moderate to hard")],
  d:["Carnivorous ambush feeder","Sinking carnivore pellets & frozen bloodworms","Mysis shrimp, blackworms, and chopped prawn"],
  h:["Soft sand or smooth gravel with caves & driftwood","Moderate flow with hardy plants and shaded retreats","Secure lid to prevent startled jumps"],
- t:["Peaceful with larger rainbowfish, tetras & catfish","Never house with small fish or shrimp it can swallow","Keep singly or as a compatible pair in large tanks"]}
+ t:["Peaceful with larger rainbowfish, tetras & catfish","Never house with small fish or shrimp it can swallow","Keep singly or as a compatible pair in large tanks"]},
+{id:"betta",cat:"moderate",name:"Betta Fish",latin:"Betta splendens",badge:"Solitary Showpiece",
+ sum:"The famous Siamese fighting fish, adored for flowing fins and jewel-bright colors. Males are territorial and are best kept alone in a warm, planted tank.",
+ m:[M("🌊","Tank Size","Min 5 gal","20 Litres or larger"),M("📏","Adult Size","6 – 7 cm","2.5 – 3 inches"),M("🌡️","Temperature","24 – 28 °C","75 – 82 °F"),M("💧","pH Level","6.0 – 7.5","Soft to neutral"),M("⏳","Lifespan","3 – 5 yrs","Care: Beginner")],
+ d:["Carnivorous surface feeder","High-protein betta pellets","Frozen or live bloodworms and brine shrimp","Feed small portions once or twice daily"],
+ h:["Heated, filtered tank with gentle flow","Floating plants and leafy hideouts","Tight lid—bettas breathe surface air and can jump"],
+ t:["Keep only one male per tank","Avoid fin-nipping tank mates like tiger barbs","Weekly 25% water changes keep fins healthy"]},
+{id:"koi",cat:"peaceful",name:"Japanese Koi",latin:"Cyprinus rubrofuscus",badge:"Pond Centerpiece",
+ sum:"Living jewels of the garden pond, bred in Japan for brilliant red, white and black patterns. Gentle, long-lived and surprisingly tame with regular feeding.",
+ m:[M("🌊","Pond Size","Min 4,000 L","1,000 US gal, 1.2 m deep"),M("📏","Adult Size","60 – 90 cm","24 – 35 inches"),M("🌡️","Temperature","15 – 25 °C","Tolerates 5 – 30 °C"),M("💧","pH & Hardness","7.0 – 8.6 pH","5 – 15 dGH"),M("⏳","Lifespan","25 – 40+ yrs","Care: Intermediate")],
+ d:["Omnivorous: quality floating koi pellets","Wheat-germ food in cooler months","Treats of watermelon, lettuce, and peas","Stop feeding when water drops below 10 °C"],
+ h:["Deep pond with strong mechanical and biological filtration","UV clarifier and good aeration","Netting or cover against birds and cats"],
+ t:["Keep in groups of 3 or more","Quarantine new koi for 4 weeks","Test water weekly, especially ammonia and nitrite"]},
+{id:"oscar",cat:"moderate",name:"Oscar",latin:"Astronotus ocellatus",badge:"Intelligent Large Cichlid",
+ sum:"A big, bold South American cichlid with a personality like a pet dog. Recognizes its keeper, begs for food, and rearranges the decor at will.",
+ m:[M("🌊","Tank Size","Min 75 gal","285 L single, 475 L preferred"),M("📏","Adult Size","30 – 35 cm","12 – 14 inches"),M("🌡️","Temperature","22 – 28 °C","72 – 82 °F"),M("💧","pH Level","6.0 – 8.0","5 – 20 dGH"),M("⏳","Lifespan","10 – 15 yrs","Care: Intermediate")],
+ d:["Carnivorous, messy eater","Large cichlid pellets as the staple","Prawns, mussels, and earthworms as treats","Avoid feeder fish and fatty meats"],
+ h:["Oversized canister filtration","Sand substrate; heavy rocks placed on the glass base","Secure lid and minimal fragile decor"],
+ t:["Keep singly or with similar-size robust cichlids","Change 30–50% of the water weekly","Never house with small fish—they become food"]},
+{id:"tiger-barb",cat:"moderate",name:"Tiger Barb",latin:"Puntigrus tetrazona",badge:"Active Fin-Nipper",
+ sum:"A fast, striped schooling fish in gold and black with red-tipped fins. Full of energy and only happy in a proper group.",
+ m:[M("🌊","Tank Size","Min 20 gal","75 Litres"),M("🐟","Group Size","8 or more","Large groups reduce nipping"),M("🌡️","Temperature","20 – 26 °C","68 – 79 °F"),M("💧","pH Level","6.0 – 7.5","5 – 12 dGH"),M("📏","Adult Size","6 – 7 cm","2.5 inches")],
+ d:["Omnivorous and eager feeder","Quality flakes and micro-pellets","Frozen bloodworms and daphnia","Blanched peas or spirulina now and then"],
+ h:["Densely planted tank with open swimming space","Moderate flow and clean, well-oxygenated water","Dark substrate makes the stripes pop"],
+ t:["Never keep in pairs or trios—bullying follows","Avoid long-finned fish like angelfish and bettas","Good with fast, sturdy tank mates such as danios"]},
+{id:"discus",cat:"peaceful",name:"Discus",latin:"Symphysodon spp.",badge:"King of the Aquarium",
+ sum:"A disc-shaped South American cichlid, famous for its intense patterns and graceful movement. Beautiful but demanding: warm, soft, spotless water is the rule.",
+ m:[M("🌊","Tank Size","Min 250 L","65 gal pair; 400 L+ for a group"),M("📏","Adult Size","15 – 20 cm","6 – 8 inches"),M("🌡️","Temperature","28 – 31 °C","82 – 88 °F"),M("💧","pH & Hardness","5.5 – 7.0 pH","1 – 8 dGH"),M("⏳","Lifespan","10 – 15 yrs","Care: Advanced")],
+ d:["Carnivorous; feed 2–3 small meals daily","Premium discus pellets and granules","Frozen bloodworms and Mysis shrimp","Avoid overfeeding to prevent water fouling"],
+ h:["Tall, calm tank with gentle filtration","Driftwood and tall plants for cover","Bare-bottom or fine sand for easy cleaning"],
+ t:["Keep in groups of 5–6 for confident behavior","Change 30–50% of the water several times weekly","Avoid boisterous or fin-nipping tank mates"]},
+{id:"widow-tetra",cat:"peaceful",name:"Black Widow Tetra",latin:"Gymnocorymbus ternetzi",badge:"Hardy Schooler",
+ sum:"A sturdy, silvery-grey tetra with a bold black rear body that fades with age. Peaceful, active, and an easy first schooling fish.",
+ m:[M("🌊","Tank Size","Min 20 gal","75 Litres"),M("🐟","Group Size","6 or more","Happier in larger schools"),M("🌡️","Temperature","22 – 28 °C","72 – 82 °F"),M("💧","pH Level","6.0 – 7.5","5 – 15 dGH"),M("⏳","Lifespan","3 – 5 yrs","Care: Beginner")],
+ d:["Omnivorous, accepts most foods","Quality flakes and micro-pellets","Frozen daphnia and brine shrimp","Occasional live blackworms"],
+ h:["Planted tank with open swimming lanes","Subdued lighting and floating plants","Gentle to moderate filtration"],
+ t:["Keep in groups of 6+","May nip slow, long-finned fish","Great with other tetras, rasboras and corydoras"]},
+{id:"oranda",cat:"peaceful",name:"Oranda Goldfish",latin:"Carassius auratus",badge:"Fancy Goldfish",
+ sum:"A round-bodied fancy goldfish crowned with a raspberry-like head growth called a wen. Slow, graceful, and wonderfully colorful.",
+ m:[M("🌊","Tank Size","Min 30 gal","115 L for one, +20 gal each extra"),M("📏","Adult Size","20 – 25 cm","8 – 10 inches"),M("🌡️","Temperature","18 – 24 °C","64 – 75 °F"),M("💧","pH & Hardness","7.0 – 8.0 pH","5 – 19 dGH"),M("⏳","Lifespan","10 – 15 yrs","Care: Intermediate")],
+ d:["Omnivorous bottom-and-mid-water feeder","Sinking goldfish pellets or gel food","Blanched peas, spinach and daphnia","Feed small portions twice daily"],
+ h:["Strong filtration—goldfish are heavy waste producers","Smooth decor and sand to protect the wen","Good aeration and open swimming space"],
+ t:["Keep with other fancy, slow-moving goldfish","Avoid fast single-tail types that steal food","Clean the tank weekly; 30–50% water change"]},
+{id:"comet",cat:"peaceful",name:"Comet Goldfish",latin:"Carassius auratus",badge:"Hardy Pond Goldfish",
+ sum:"A streamlined, fast single-tail goldfish with a long, deeply forked tail. Tough, cold-tolerant and best suited to outdoor ponds.",
+ m:[M("🌊","Tank / Pond","Pond or 75+ gal","285 L per fish minimum"),M("📏","Adult Size","25 – 30 cm","10 – 12 inches"),M("🌡️","Temperature","10 – 25 °C","50 – 77 °F"),M("💧","pH & Hardness","7.0 – 8.4 pH","5 – 19 dGH"),M("⏳","Lifespan","10 – 25 yrs","Care: Beginner")],
+ d:["Omnivorous, always hungry","Floating or sinking goldfish pellets","Peas, lettuce, and aquatic plants","Reduce feeding in cold water"],
+ h:["Garden pond with strong filtration is ideal","Open swimming room and plenty of oxygenation","Plants for shade and natural grazing"],
+ t:["Keep in groups; they are social and active","Not suited to small bowls or tiny tanks","Pair with other single-tail goldfish, not fancy ones"]},
+{id:"black-moor",cat:"peaceful",name:"Black Moor Goldfish",latin:"Carassius auratus",badge:"Velvet Telescope-Eye",
+ sum:"A velvety-black fancy goldfish with large telescope eyes and a rounded body. Gentle and slow, with limited eyesight.",
+ m:[M("🌊","Tank Size","Min 30 gal","115 L for one, +20 gal each extra"),M("📏","Adult Size","15 – 20 cm","6 – 8 inches"),M("🌡️","Temperature","18 – 24 °C","64 – 75 °F"),M("💧","pH & Hardness","7.0 – 8.0 pH","5 – 19 dGH"),M("⏳","Lifespan","10 – 15 yrs","Care: Intermediate")],
+ d:["Omnivorous, feeds slowly","Sinking pellets and gel food","Blanched peas and daphnia","Feed gently—eyesight is poor"],
+ h:["Smooth decor only, no sharp edges near the eyes","Fine sand substrate and gentle current","Strong filtration with good aeration"],
+ t:["Keep with other slow fancy goldfish","Avoid fast competitors that win all the food","Weekly 30–50% water changes keep the fish healthy"]}
 ];
 
 const FISH_SVG='<svg viewBox="0 0 160 90" aria-hidden="true"><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#2fd0e6"/><stop offset="1" stop-color="#126b78"/></linearGradient></defs><path d="M20 45C45 12 100 10 128 45 100 80 45 78 20 45z" fill="url(#fg)" stroke="#f6dc8c" stroke-width="2"/><path d="M128 45l24-26v52z" fill="#126b78" stroke="#f6dc8c" stroke-width="2"/><circle cx="46" cy="38" r="5" fill="#021013" stroke="#f6dc8c"/><g fill="#021013" opacity=".45"><circle cx="70" cy="40" r="4"/><circle cx="86" cy="52" r="5"/><circle cx="100" cy="38" r="3.5"/><circle cx="78" cy="58" r="3"/></g></svg>';
 const li=a=>a.map(x=>`<li>${x}</li>`).join("");
 
 /* Build cover directory + cards */
+document.getElementById("allBtn").textContent="All Species ("+S.length+")";
 const sc=document.getElementById("showcase"),cards=document.getElementById("cards");
 S.forEach((s,i)=>{
   const u=url(IMG[s.id]);
-  sc.insertAdjacentHTML("beforeend",`<a href="#${s.id}" class="sc"><div class="thumb">${u?`<img src="${u}" alt="${s.name}">`:"🦋"}</div><div><strong>${s.name}</strong><span>${s.latin}</span></div></a>`);
+  sc.insertAdjacentHTML("beforeend",`<a href="#${s.id}" class="sc"><div class="thumb">${u?`<img src="${u}" alt="${s.name}">`:"🐟"}</div><div><strong>${s.name}</strong><span>${s.latin}</span></div></a>`);
   cards.insertAdjacentHTML("beforeend",`
 <article class="card" id="${s.id}" data-category="${s.cat}">
  <div class="hero">
